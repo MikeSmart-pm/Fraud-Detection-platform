@@ -1,0 +1,24 @@
+# REGULARIZATION TACTICS
+eval_metric: "logloss"
+early_stopping_rounds: 10
+
+# GRIDSEARCH SPACE
+grid_search:
+  max_depth: [3, 5, 7]
+  learning_rate: [0.001, 0.01, 0.1]
+  reg_alpha: [0, 1, 10]
+
+# RANDOMIZEDSEARCH SPACE
+randomized_search:
+  n_iter: 10
+  max_depth: [3, 4, 5, 6, 7, 8]
+  learning_rate: [0.0005, 0.01, 0.05, 0.1, 0.2]
+  reg_lambda: [1, 5, 10, 20]
+
+# BAYESIAN OPTIMIZATION SPACE
+bayesian_optimization:
+  n_call: 12
+  max_depth_min: 3
+  max_depth_max: 9
+  learning_rate_min: 0.001
+  learning_rate_max: 0.3
